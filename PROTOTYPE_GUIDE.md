@@ -3,7 +3,7 @@
 A companion sheet for the two Python files. Keep it open next to the code.
 
 - **`prototype.py`** is the general tool. It knows how to track jobs, estimates, and delays for any kind of asset, but it has no data of its own.
-- **`tinker_case_study.py`** is the main scenario. It tells the tool which delay categories to use, then feeds in the Tinker jobs and delays and prints the reports.
+- **`depot_case_study.py`** is the main scenario. It tells the tool which delay categories to use, then feeds in the depot jobs and delays and prints the reports.
 - **`navy_case_study.py`** is a second scenario, for Navy ship overhauls, using the same tool.
 
 This guide walks through `prototype.py` section by section in the same order as the file, then covers the two case study files.
@@ -12,7 +12,7 @@ This guide walks through `prototype.py` section by section in the same order as 
 
 A maintenance job gets a planned finish time. When something goes wrong — a mechanic finds corrosion, a part is late — the finish time moves out. Most systems just overwrite the old number. This tool never does. It adds a new estimate and keeps every old one, so you can always see the original plan, every change, and why each change happened.
 
-The idea works for any kind of maintenance, so the tool uses the word "asset" instead of "aircraft." The Tinker case study is where it gets tested on a real problem: GAO report GAO-26-107890 found that when only the latest target date is kept, depot jobs can look on time even though they're far behind the original plan. The last lines of the case study output show exactly that happening.
+The idea works for any kind of maintenance, so the tool uses the word "asset" instead of "aircraft." The depot case study is where it gets tested on a real problem, inspired by the public GAO report GAO-26-107890 found that when only the latest target date is kept, depot jobs can look on time even though they're far behind the original plan. The last lines of the case study output show exactly that happening.
 
 Days are plain numbers ("day 0" is the day the job opened), so the math is just adding, subtracting, and percentages. They're calendar days: every day counts, including weekends and holidays.
 
@@ -80,7 +80,7 @@ If the event is `{"category": "parts", "days_added": 10}`, that line becomes `to
 1. Adds the job to `jobs`, with status `"open"`.
 2. Adds the job's first estimate to `estimates` as version 1, with the reason "original plan."
 
-That first estimate is the most important record in the tool. It never changes. In the Tinker case study, it's the number GAO Recommendation 1 says the Air Force should report.
+That first estimate is the most important record in the tool. It never changes. In the depot case study, it's the number GAO Recommendation 1 says the Air Force should report.
 
 **`close_job(job_id, actual_days)`** finds the job and changes two of its values: the status becomes `"closed"`, and `actual_days` records how long the job really took.
 
@@ -138,7 +138,7 @@ It counts the yeses for each question. The difference between the two counts is 
 
 **The last lines of the file** only run if you run `prototype.py` directly. Because the tool has no data of its own, all they do is tell you to run the case study instead.
 
-## tinker_case_study.py: the scenario
+## depot_case_study.py: the scenario
 
 This file has no tracking logic. It borrows everything from the tool:
 
@@ -150,13 +150,13 @@ That line loads `prototype.py` and gives it the nickname `tracker`. After that, 
 
 If imports are new to you, Part 4 of `PHASE2_GUIDE.md` explains them from scratch.
 
-**`TINKER_CATEGORIES`** is the case study's list of delay causes: discovered work, parts, staffing, and other. These match the drivers of depot delays that GAO discusses.
+**`DEPOT_CATEGORIES`** is the case study's list of delay causes: discovered work, parts, staffing, and other. These match the drivers of depot delays that GAO discusses.
 
 **`run_case_study()`** does the whole scenario in order:
 
-1. Prints a header saying this is the Tinker case study and that the data is synthetic.
-2. Calls `tracker.set_categories(TINKER_CATEGORIES)`.
-3. Opens three jobs on real aircraft types that go through depot maintenance at Tinker (B-52H, B-1B, KC-135). The jobs themselves are made up.
+1. Prints a header saying this is the depot case study and that the data is simulated maintenance data created for educational research.
+2. Calls `tracker.set_categories(DEPOT_CATEGORIES)`.
+3. Opens three jobs labeled with common aircraft types (B-52H, B-1B, KC-135). The jobs themselves are made up.
 4. Logs the delays, including one bad category to show the error check.
 5. Closes the jobs and prints every report.
 
@@ -165,13 +165,13 @@ if __name__ == "__main__":
     run_case_study()
 ```
 
-This runs the case study only when you run the file directly with `python3 tinker_case_study.py`. Another file could import it without re-running everything.
+This runs the case study only when you run the file directly with `python3 depot_case_study.py`. Another file could import it without re-running everything.
 
 Splitting things this way is what makes the tool general. A different scenario, like an IT repair desk, would be its own file with its own categories and jobs, using the exact same `prototype.py`.
 
 ## navy_case_study.py: the second scenario
 
-This file works exactly like the Tinker one — `import prototype as tracker`, then `set_categories`, `create_job`, `log_delay`, `close_job`, and the reports — but for Navy ship overhauls. It's based on a December 2025 Congressional Budget Office report and GAO-20-588. The ship types are real; every overhaul and number is made up.
+This file works exactly like the depot one — `import prototype as tracker`, then `set_categories`, `create_job`, `log_delay`, `close_job`, and the reports — but for Navy ship overhauls. It's based on a December 2025 Congressional Budget Office report and GAO-20-588. The ship types are real; every overhaul and number is made up.
 
 Three things are new:
 
@@ -211,7 +211,7 @@ Later, the `"parts"` delay adds 10 more days, creating version 3 at 145. Job 1 t
 ## How the pieces connect
 
 ```
-tinker_case_study.py
+depot_case_study.py
   set_categories ──> chooses the allowed delay causes
   create_job ──────> adds a job + estimate version 1
   log_delay ───────> adds a delay event

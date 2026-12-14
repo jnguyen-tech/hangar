@@ -1,5 +1,5 @@
-CASE STUDY: Depot maintenance delays, Oklahoma City ALC (Tinker AFB)
-Synthetic data modeled on the problems described in GAO-26-107890
+CASE STUDY: Aircraft depot maintenance delays
+Simulated maintenance data created for educational research, inspired by GAO-26-107890
 
 --- Opening jobs ---
 Created job 1 for B-52H, planned for 120 days

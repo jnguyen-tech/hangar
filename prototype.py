@@ -7,9 +7,8 @@
 #   A job's planned finish is never overwritten. Every delay ADDS a new
 #   estimate, so the original plan and every change stay on record.
 #
-# This file is the general tool. Nothing in it is specific to aircraft or to
-# Tinker AFB -- an "asset" can be an aircraft, a truck, a building, or a
-# laptop. Scenarios (like tinker_case_study.py) import this file, choose their
+# This file is the general tool. Nothing in it is specific to aircraft -- an "asset" can be an aircraft, a truck, a building, or a
+# laptop. Scenarios (like depot_case_study.py) import this file, choose their
 # own delay categories, and feed in their own jobs.
 #
 # Days are plain numbers ("day 0" = the day the job opened) to keep the math
@@ -108,7 +107,7 @@ def create_job(job_id, asset, planned_days):
     })
 
     # Version 1 is the original plan. It is never changed or deleted.
-    # (In the Tinker case study, this is the number GAO Recommendation 1
+    # (In the depot case study, this is the number GAO Recommendation 1
     # says should be reported.)
     estimates.append({
         "job_id": job_id,
@@ -287,4 +286,4 @@ def print_summary_report():
 # This file is the tool itself. To see it in action, run a scenario file.
 if __name__ == "__main__":
     print("prototype.py is the general tool. Run a scenario to see it work:")
-    print("  python3 tinker_case_study.py")
+    print("  python3 depot_case_study.py")

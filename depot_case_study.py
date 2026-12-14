@@ -1,20 +1,19 @@
-# tinker_case_study.py
+# depot_case_study.py
 #
-# Case study: depot maintenance delays at Oklahoma City Air Logistics Complex
-# (Tinker AFB), based on the problems described in GAO report GAO-26-107890
-# (May 2026).
+# Case study: aircraft depot maintenance delays, inspired by the problems
+# described in the public GAO report GAO-26-107890 (May 2026).
 #
 # This file doesn't contain any tracking logic. It uses the general tool in
-# maintenance_tracker.py and supplies the Tinker-specific pieces:
+# maintenance_tracker.py and supplies the case-study pieces:
 #   * delay categories that match the causes GAO discusses
-#   * the kinds of aircraft that go through depot maintenance at Tinker
+#   * a few common aircraft types used as labels
 #   * a sample set of jobs and delays
 #
-# ALL JOB DATA BELOW IS SYNTHETIC. The aircraft types are real, but every
-# job, day count, and delay is made up to illustrate the problem. None of it
-# is real Air Force data.
+# ALL JOB DATA BELOW IS SIMULATED MAINTENANCE DATA CREATED FOR EDUCATIONAL
+# RESEARCH. Every job, day count, and delay is made up to illustrate the
+# problem. None of it is real military maintenance data.
 #
-# Run it with:  python3 tinker_case_study.py
+# Run it with:  python3 depot_case_study.py
 from maintenance_tracker import Tracker
 
 
@@ -24,16 +23,16 @@ from maintenance_tracker import Tracker
 
 # GAO highlights unplanned work discovered mid-maintenance, parts shortages,
 # and workforce/staffing challenges as drivers of depot delays.
-TINKER_CATEGORIES = ["discovered_work", "parts", "staffing", "other"]
+DEPOT_CATEGORIES = ["discovered_work", "parts", "staffing", "other"]
 
 
 def run_case_study():
-    """Load the Tinker scenario into the tracker and print the reports."""
+    """Load the depot scenario into the tracker and print the reports."""
     tracker = Tracker()
-    print("CASE STUDY: Depot maintenance delays, Oklahoma City ALC (Tinker AFB)")
-    print("Synthetic data modeled on the problems described in GAO-26-107890\n")
+    print("CASE STUDY: Aircraft depot maintenance delays")
+    print("Simulated maintenance data created for educational research, inspired by GAO-26-107890\n")
 
-    tracker.set_categories(TINKER_CATEGORIES)
+    tracker.set_categories(DEPOT_CATEGORIES)
 
     print("--- Opening jobs ---")
     tracker.create_job(1, "B-52H", 120)

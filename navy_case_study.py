@@ -16,7 +16,7 @@
 #     GAO found 38 of 51 maintenance periods finished late (fiscal years
 #     2015-2019), with unplanned work contributing over 4,100 days of delay.
 #
-# Like tinker_case_study.py, this file has no tracking logic of its own. It
+# Like depot_case_study.py, this file has no tracking logic of its own. It
 # uses the general tool in prototype.py and supplies the Navy-specific pieces.
 #
 # What's different about this scenario:

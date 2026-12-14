@@ -2,11 +2,11 @@
 #
 # A checking tool for Phase 2 (not part of the project itself).
 #
-# phase1_output.txt is the "answer key": the exact output of the Tinker case
+# phase1_output.txt is the "answer key": the exact output of the depot case
 # study from Phase 1. This script runs the case study as it is right now and
 # checks that every line matches the answer key.
 #
-# Use it after switching tinker_case_study.py over to your classes:
+# Use it after switching depot_case_study.py over to your classes:
 #     python3 compare_outputs.py
 #
 # It runs the case study for you, so you don't have to save any output
@@ -34,9 +34,9 @@ def read_answer_key():
 
 
 def run_case_study():
-    """Run tinker_case_study.py and return what it printed, as a list of lines."""
+    """Run depot_case_study.py and return what it printed, as a list of lines."""
     result = subprocess.run(
-        [sys.executable, os.path.join(PROJECT_FOLDER, "tinker_case_study.py")],
+        [sys.executable, os.path.join(PROJECT_FOLDER, "depot_case_study.py")],
         capture_output=True,
         text=True,
         cwd=PROJECT_FOLDER,
