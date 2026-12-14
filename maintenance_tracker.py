@@ -481,7 +481,7 @@ if __name__ == "__main__":
     t.print_summary_report()
     print()
 
-    # Step 6 -- switch tinker_case_study.py over to your classes. Two changes:
+    # Step 6 -- switch depot_case_study.py over to your classes. Two changes:
     #   1. Replace   import prototype as tracker
     #      with      from maintenance_tracker import Tracker
     #   2. Add       tracker = Tracker()

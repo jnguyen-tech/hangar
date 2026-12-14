@@ -11,7 +11,7 @@
 --   * Dates are real dates stored as text ('2026-10-01') instead of day numbers.
 --   * The database itself enforces the rules (valid categories, append-only history),
 --     so a bug in the Python code can't quietly break them.
---   * Delay categories live in their own table, so each scenario (the Tinker case
+--   * Delay categories live in their own table, so each scenario (the depot case
 --     study, or any other) can load its own list without changing this file.
 
 PRAGMA foreign_keys = ON;  -- SQLite only checks REFERENCES links when this is on
@@ -80,7 +80,7 @@ BEGIN
 END;
 
 
--- Example: loading the Tinker case study's categories (run once per database):
+-- Example: loading the depot case study's categories (run once per database):
 --   INSERT INTO delay_categories (category)
 --   VALUES ('discovered_work'), ('parts'), ('staffing'), ('other');
 --

@@ -13,13 +13,13 @@ One rule across every phase: be able to explain every line out loud. Scholar's D
 - [x] Secure a Scholar's Day faculty mentor (Prof. Kagitha)
 - [x] Meet with the mentor
 - [x] Register for Scholar's Day
-- [x] Reframe the project as a general tool with Tinker as the case study
+- [x] Reframe the project as a general tool with depot maintenance as the case study
 - [x] Received a dataset from the mentor (notes kept private, with the data)
 - [x] Replied to the mentor about the dataset
 - [x] Put the project on GitHub, with the dataset excluded ([jnguyen-tech/hangar](https://github.com/jnguyen-tech/hangar), public since Oct 2026)
 - [ ] Share the GitHub link and `schema.sql` with the mentor for feedback
 - [x] Met with the mentor about the roadmap. He recommended the login system (admin, employee, manager) and a web interface: plain JavaScript first, then React, then animations.
-- [x] Confirmed with the mentor how the dataset can be described publicly: "synthetic data sourced from Tinker Air Force Base," OK for the poster, website, and GitHub (Oct 2026)
+- [x] Public wording for the dataset (updated Dec 2026): "Simulated maintenance data created for educational research." Used on the poster, website, and GitHub.
 - [x] Mentor sent a data cleaning guide. Plan: keep `cleaning.py` in plain Python and add the outputs the guide asks for (see the end of Phase 3)
 
 ## Phase 1 — Plain-Python prototype ✅
@@ -33,7 +33,7 @@ Prove the core logic works before any database is involved. Uses only lists, dic
 - [x] Per-job report: original vs. current target, full history, slip by cause
 - [x] Summary report: slip by cause across all jobs, and on-time counts against original vs. revised targets
 - [x] Make the tool general: "asset" instead of "aircraft," and categories set per scenario
-- [x] Move the Tinker scenario into its own file (`tinker_case_study.py`)
+- [x] Move the depot scenario into its own file (now `depot_case_study.py`)
 - [x] Second case study: Navy ship maintenance (`navy_case_study.py`), based on CBO (Dec. 2025) and GAO-20-588
 
 ## Phase 2 — Refactor into classes ✅
@@ -45,7 +45,7 @@ Rewrite `prototype.py` using classes (`Job`, `Estimate`, `DelayEvent`, and a `Tr
 - [x] Companion sheet written (`PHASE2_GUIDE.md`)
 - [x] Learn classes, `__init__`, `self`, and imports (`PHASE2_GUIDE.md` Parts 1–4)
 - [x] Steps 1–5: write every class and method
-- [x] Step 6: switch `tinker_case_study.py` to the classes, then run `compare_outputs.py` until it says MATCH — **MATCH: all 67 lines identical**
+- [x] Step 6: switch the case study (now `depot_case_study.py`) to the classes, then run `compare_outputs.py` until it says MATCH — **MATCH: all 67 lines identical**
 
 (Step 7, switching the Navy case study to the classes, moved to Phase 9.)
 
@@ -180,7 +180,7 @@ The poster uses the Phase 4 results, described the way the mentor approved. If t
 - [x] Name and logo: Hangar, with navy and white versions on see-through backgrounds
 - [x] Career fair prep (Oct 9): a 30-second pitch and phone screenshots of the demo (made-up data only)
 - [x] Abstract (150–250 words), framed as tool + case study: question, why it matters, what was built, findings, implications (submitted)
-- [x] Rough poster draft to the mentor (approved: real results and Tinker wording OK)
+- [x] Rough poster draft to the mentor (approved: real results OK)
 - [x] Poster design: an Air Force and aviation look that draws people in. Deep navy background, Air Force-style blue for headings and the key chart bars, silver gray, and one gold accent for the headline numbers. Ideas: runway-stripe dividers, a flight-path line linking the sections, a faint blueprint grid, stencil-style section labels, and the job timeline drawn as a flight plan. No official logos or seals, and nothing that brands the poster as a specific base.
 - [x] Recolor the charts to match the poster (the colors are set once at the top of `charts.py`)
 - [x] Final poster (42" × 36", made in Canva) with website screenshots, a QR code to the live site, and a conclusion; print-ready PowerPoint version made

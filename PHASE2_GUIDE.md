@@ -2,7 +2,7 @@
 
 A companion sheet for `maintenance_tracker.py`. Keep it open while you fill in the classes.
 
-Phase 2 rebuilds the same tool using classes. It adds no new features: when you're done, the Tinker case study should print exactly what it printed in Phase 1. `compare_outputs.py` checks that for you.
+Phase 2 rebuilds the same tool using classes. It adds no new features: when you're done, the depot case study should print exactly what it printed in Phase 1. `compare_outputs.py` checks that for you.
 
 ## Part 1: Lists hold dictionaries → lists hold objects
 
@@ -119,7 +119,7 @@ import prototype
 prototype.create_job(1, "B-52H", 120)
 ```
 
-**2. `import name as nickname`**: the same thing, with a shorter or clearer name. This is what `tinker_case_study.py` does now:
+**2. `import name as nickname`**: the same thing, with a shorter or clearer name. This is what `depot_case_study.py` does now:
 
 ```python
 import prototype as tracker
@@ -200,7 +200,7 @@ Slip:            15 days (12.5% over the original plan)
   On time measured against REVISED targets:  0 of 1
 ```
 
-**Step 6: switch the case study over.** In `tinker_case_study.py`, make two changes:
+**Step 6: switch the case study over.** In `depot_case_study.py`, make two changes:
 
 1. Replace `import prototype as tracker` with `from maintenance_tracker import Tracker`.
 2. Add `tracker = Tracker()` as the first line inside `run_case_study()`.

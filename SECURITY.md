@@ -1,6 +1,6 @@
 # Security Policy
 
-Hangar is a student portfolio project. It isn't connected to any Air Force or other maintenance system, and the data it uses is synthetic.
+Hangar is a student portfolio project. Hangar is an independent academic project using simulated data. It is not affiliated with the U.S. Air Force and does not contain actual military maintenance or operational records.
 
 ## What's supported
 

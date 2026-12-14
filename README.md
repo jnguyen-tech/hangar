@@ -4,11 +4,13 @@
 
 John Nguyen, Oklahoma City Community College
 
-A general-purpose tool for tracking maintenance delays honestly: it keeps the original plan on record instead of overwriting it. Its main case study, built from a public GAO report, is depot maintenance delays at Tinker AFB. A second case study on Navy ship maintenance shows the same tool works elsewhere.
+A general-purpose tool for tracking maintenance delays honestly: it keeps the original plan on record instead of overwriting it. Its main case study, inspired by a public GAO report, is aircraft depot maintenance delays. A second case study on Navy ship maintenance shows the same tool works elsewhere.
 
 > **Try it live:** [jnguyentech.pythonanywhere.com](https://jnguyentech.pythonanywhere.com)
 
 > **Status:** Demo / portfolio project. It is not connected to any Air Force, Navy, or other maintenance system, and nothing in this repository is official data or an official measure of performance. The example jobs in the case study files are made up.
+>
+> Hangar is an independent academic project using simulated data. It is not affiliated with the U.S. Air Force and does not contain actual military maintenance or operational records.
 
 ## The idea
 
@@ -22,7 +24,7 @@ The idea isn't specific to aircraft. An "asset" in this tool can be an aircraft,
 
 **In one sentence:** it's a tool that tracks maintenance delays honestly, so jobs can't look on time just because their deadline kept moving, and you can see what caused each delay.
 
-It's a **measurement problem**: how to track delays so they can't be hidden. When only the newest finish date is kept, a job can look on time even though it's far behind what was first promised, and nobody can tell why it slipped. GAO found this at Tinker, and CBO found the same pattern with Navy ships.
+It's a **measurement problem**: how to track delays so they can't be hidden. When only the newest finish date is kept, a job can look on time even though it's far behind what was first promised, and nobody can tell why it slipped. GAO found this at Air Force depots, and CBO found the same pattern with Navy ships.
 
 The tool addresses it in three ways:
 
@@ -64,12 +66,12 @@ No role can rewrite the record, not even an admin. Roles decide who can add to t
 The case studies need only Python 3; nothing else needs to be installed. From the project folder, run:
 
 ```
-python3 tinker_case_study.py
+python3 depot_case_study.py
 ```
 
 (On Windows, type `python` instead of `python3`.)
 
-This loads the Tinker scenario, opens three sample jobs, logs delays against them, closes them, and prints a report for each job plus a summary. The summary ends with the project's core point:
+This loads the depot scenario, opens three sample jobs, logs delays against them, closes them, and prints a report for each job plus a summary. The summary ends with the project's core point:
 
 ```
 Closed jobs: 3
@@ -102,9 +104,9 @@ python app.py
 
 and open `http://127.0.0.1:5000` in a browser. If the cleaned data files are in `data/clean/`, it uses the 50,000-job dataset. If they aren't (they're not on GitHub), it starts in **demo mode**: 200 made-up jobs from `demo_data.py`, with a banner on every page saying so. Either way, it runs. (You can also install everything at once with `python -m pip install -r requirements.txt`.)
 
-## Case study 1: Tinker's depot delays
+## Case study 1: Aircraft depot delays
 
-In May 2026, GAO published [*Air Force Readiness: Actions Needed to Address Depot Maintenance Delays and Staffing Challenges*](https://www.gao.gov/products/gao-26-107890) (GAO-26-107890), reviewing the Air Force's three maintenance depots, including Oklahoma City Air Logistics Complex at Tinker AFB. The report identifies two problems:
+In May 2026, GAO published [*Air Force Readiness: Actions Needed to Address Depot Maintenance Delays and Staffing Challenges*](https://www.gao.gov/products/gao-26-107890) (GAO-26-107890), reviewing the Air Force's three maintenance depots. Hangar was inspired by this public report; its data is simulated. The report identifies two problems:
 
 1. Maintenance delays at the depots are increasing, which reduces aircraft availability for training and operations.
 2. The Air Force's way of tracking timeliness doesn't show the full extent of those delays. Jobs are measured against target completion dates that get revised as work slips, so a job can look on time against its latest target while running well behind its original one. The Air Force also doesn't fully capture how much delay comes from **unplanned work discovered mid-maintenance** — for example, a mechanic opens up an aircraft and finds corrosion or a cracked part nobody expected.
@@ -118,13 +120,13 @@ GAO made 10 recommendations; DoD agreed to 8 and partially agreed to 2. Two of t
 
 ## Case study 2: Navy ship maintenance
 
-*This case study runs in the plain-Python version of the tool. It's on hold while the tracker is finished around the Tinker case study, and will be moved onto the finished version afterward.*
+*This case study runs in the plain-Python version of the tool. It's on hold while the tracker is finished around the depot case study, and will be moved onto the finished version afterward.*
 
 To show the tool isn't tied to one situation, it's also tested on an independent scenario: maintenance delays for conventional Navy ships.
 
 The Congressional Budget Office's [*Maintenance Delays for Conventional Navy Ships*](https://www.cbo.gov/publication/61940) (December 2025) found that the Navy makes several estimates for each overhaul — a class plan, a first schedule about two years out, and a final schedule 4–6 months out — and that how late a ship looks depends on which one you compare against. Overhauls lasted 63% longer than first schedules on average, but only about 15–60% longer than final schedules. Overhauls with new or growth work (work discovered once the ship is in the shipyard) took nearly 30% longer. GAO's earlier report on aircraft carriers and submarines, [GAO-20-588](https://www.gao.gov/products/gao-20-588), found that 38 of 51 maintenance periods finished late, with unplanned work contributing more than 4,100 days of delay.
 
-It's the same pattern as Tinker: the later the estimate you measure against, the less late a job looks. The Navy scenario stores each planning estimate as its own version, then compares every ship's actual duration against all three. Its synthetic numbers were chosen to land near CBO's averages — about 63% longer than first schedules and 30% longer than final schedules — so the result shows the comparison working. It isn't new evidence.
+It's the same pattern as the depot case study: the later the estimate you measure against, the less late a job looks. The Navy scenario stores each planning estimate as its own version, then compares every ship's actual duration against all three. Its synthetic numbers were chosen to land near CBO's averages — about 63% longer than first schedules and 30% longer than final schedules — so the result shows the comparison working. It isn't new evidence.
 
 ## Why the design looks this way
 
@@ -150,7 +152,7 @@ Each design decision below traces back to the problems in the case studies.
 
 - Python 3. The tool and the data cleaning use only Python's standard library, so there's nothing to install for them.
 - matplotlib for the charts (`python -m pip install matplotlib`)
-- A synthetic 50,000-job maintenance dataset sourced from Tinker Air Force Base, cleaned with Python's built-in `csv` and `datetime` modules so the tool can be tested at scale (Phase 3)
+- A 50,000-job dataset of simulated maintenance data created for educational research, cleaned with Python's built-in `csv` and `datetime` modules so the tool can be tested at scale (Phase 3)
 - SQLite through Python's built-in `sqlite3` module for storage (Phase 5)
 - Password hashing with Python's built-in `hashlib` for the login (Phase 6)
 - Plain HTML and CSS for the web interface, connected to Python with Flask (`python -m pip install flask`); a React version with animations is planned (Phase 7)
@@ -165,9 +167,9 @@ maintenance-delay-tracker/
 │
 │   The tool and its case studies
 ├── prototype.py            # the original plain-Python version (Phase 1); the Navy case study still uses it
-├── tinker_case_study.py    # case study 1: Tinker depot delays
+├── depot_case_study.py     # case study 1: aircraft depot delays
 ├── navy_case_study.py      # case study 2: Navy ship overhauls
-├── maintenance_tracker.py  # the tool rewritten with classes (Phase 2); the Tinker case study runs on this
+├── maintenance_tracker.py  # the tool rewritten with classes (Phase 2); the depot case study runs on this
 ├── schema.sql              # Phase 5 design: the SQLite tables, with append-only rules
 │
 │   Cleaning and loading the mentor's dataset (Phase 3), and charts (Phase 4)
@@ -204,7 +206,7 @@ maintenance-delay-tracker/
 
 ### Getting the data
 
-The dataset is synthetic (artificial replica data, with no real or sensitive records), sourced from Tinker Air Force Base and shared by my faculty mentor. It isn't included in this repository because the files are large. The website falls back to demo mode without it, and the case studies and the Phase 2 check (`compare_outputs.py`) don't need it.
+The dataset is simulated maintenance data created for educational research, with no real or sensitive records. It was shared by my faculty mentor. It isn't included in this repository because the files are large. The website falls back to demo mode without it, and the case studies and the Phase 2 check (`compare_outputs.py`) don't need it.
 
 To run the cleaning code, put the dataset's files in `data/raw/`:
 
@@ -231,7 +233,7 @@ python charts.py
 
 ## Progress
 
-Phases 1 through 4 are complete. The plain-Python tool works (Phase 1), and it has been rewritten with classes in `maintenance_tracker.py`, with output that matches the original line for line (Phase 2). A synthetic 50,000-job maintenance dataset sourced from Tinker Air Force Base has been cleaned in `cleaning.py` and loaded into the tracker with `load_data.py` (Phase 3). As a check, the tracker rebuilt the dataset's full estimate history from only the original plans and the logged delays, and all 182,403 estimates matched. `charts.py` draws the three result charts (Phase 4). The login system works from the command line: accounts with hashed passwords, three roles, a permission check before every action, and every delay stamped with who logged it (Phase 6). The website runs with Flask: a job list that searches all 50,000 jobs, a page for each job, and the reports, plus a demo mode with made-up jobs (Phase 7). The Scholar's Day abstract is submitted and the poster is in final edits. The site is live at [jnguyentech.pythonanywhere.com](https://jnguyentech.pythonanywhere.com), with a login page and role-based forms for opening jobs, logging delays, and closing jobs. Everything changed on the website is saved in a SQLite database (`database.py`) that is append-only: triggers in the database itself refuse any edit or delete to the history. Next comes a phone-friendly quick-log page with a QR code for each job, so mechanics can record a delay the moment they find it. See [ROADMAP.md](ROADMAP.md) for the full checklist.
+Phases 1 through 4 are complete. The plain-Python tool works (Phase 1), and it has been rewritten with classes in `maintenance_tracker.py`, with output that matches the original line for line (Phase 2). A 50,000-job dataset of simulated maintenance data created for educational research has been cleaned in `cleaning.py` and loaded into the tracker with `load_data.py` (Phase 3). As a check, the tracker rebuilt the dataset's full estimate history from only the original plans and the logged delays, and all 182,403 estimates matched. `charts.py` draws the three result charts (Phase 4). The login system works from the command line: accounts with hashed passwords, three roles, a permission check before every action, and every delay stamped with who logged it (Phase 6). The website runs with Flask: a job list that searches all 50,000 jobs, a page for each job, and the reports, plus a demo mode with made-up jobs (Phase 7). The Scholar's Day abstract is submitted and the poster is in final edits. The site is live at [jnguyentech.pythonanywhere.com](https://jnguyentech.pythonanywhere.com), with a login page and role-based forms for opening jobs, logging delays, and closing jobs. Everything changed on the website is saved in a SQLite database (`database.py`) that is append-only: triggers in the database itself refuse any edit or delete to the history. Next comes a phone-friendly quick-log page with a QR code for each job, so mechanics can record a delay the moment they find it. See [ROADMAP.md](ROADMAP.md) for the full checklist.
 
 ## Presenting this project
 
@@ -247,4 +249,4 @@ What this project actually is: a general maintenance delay tracker, tested on re
 
 ## Why this project
 
-Built as a portfolio piece aimed at maintenance and sustainment software roles — the systems that manage maintenance workflows and readiness tracking, as distinct from avionics or flight-systems work. The Tinker case study targets depot IT work at Tinker AFB (the 76th Software Engineering Group) and the contractor ecosystem that supports it, while the general design applies equally to civilian aviation maintenance tracking, including FAA-regulated maintenance.
+Built as a portfolio piece aimed at maintenance and sustainment software roles — the systems that manage maintenance workflows and readiness tracking, as distinct from avionics or flight-systems work. The depot case study points toward military depot maintenance software, while the general design applies equally to civilian aviation maintenance tracking, including FAA-regulated maintenance.
